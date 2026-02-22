@@ -1,0 +1,62 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "hello",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        -128
+      ],
+      "id": "75ee3838-0138-45e9-b146-4339119660d5",
+      "name": "Webhook",
+      "webhookId": "1851e969-8258-4d33-9866-8a9aa7596b7d"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"message\": \"Hello {{$json.query.name}} 👋\",\n  \"status\": \"success\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -352,
+        96
+      ],
+      "id": "46f87b8c-cc2e-4212-b948-c9bc39df3737",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "960ef705-9fc1-4b3d-8736-7868da71a9ce",
+  "meta": {
+    "instanceId": "e9dc20ae28d067842072d135461a50e305d918be46d489f04ee6f7fedacd3cc9"
+  },
+  "id": "Bo1W02j4YXSa3XAt",
+  "tags": []
+}
